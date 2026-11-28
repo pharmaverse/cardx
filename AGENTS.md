@@ -165,3 +165,12 @@ on the strength of `devtools::test()` alone.
 - Never commit directly to `main`.
 - Merge via "Squash and merge" or "Rebase and merge".
 - Do not commit or push unless explicitly asked.
+
+## Versioning and releases
+
+- Never edit `Version` in `DESCRIPTION`. The `bump-dev-version` workflow runs
+  `usethis::use_version("dev")` on each push to `main` while the version has four
+  components (e.g. `0.3.5.9000`); release versions are left alone.
+- Releases are manual and usethis-driven: `usethis::use_release_issue()` →
+  `usethis::use_version()` → `devtools::submit_cran()` → `usethis::use_github_release()` →
+  `usethis::use_dev_version(push = TRUE)`. There is no release or tag-triggered workflow.
