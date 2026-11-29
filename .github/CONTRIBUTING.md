@@ -24,6 +24,8 @@ Your input is deeply valued, whether an issue, a pull request, or even feedback,
 
 [📋 Before you push](#before-you-push)
 
+[🚀 Versioning and releases](#versioning-and-releases)
+
 [🏆 Recognition model](#recognition-model)
 
 [❓ Questions](#questions)
@@ -452,6 +454,21 @@ devtools::check()
 `devtools::check()` is the real gate — it runs the examples, so a missing or wrong
 `@examplesIf` guard shows up there.
 
+## Versioning and releases
+
+Do not edit the `Version` field in `DESCRIPTION` in a pull request. While the package
+is on a development version (e.g. `0.3.5.9000`), the `bump-dev-version` workflow runs
+`usethis::use_version("dev")` on every push to `main` and commits the increment.
+
+Releases are run by the maintainer with [usethis](https://usethis.r-lib.org):
+
+1. `usethis::use_release_issue()` opens a GitHub issue with the release checklist; follow it.
+2. `usethis::use_version()` sets the release version (the dev bump skips release versions).
+3. `devtools::submit_cran()`.
+4. After CRAN acceptance, `usethis::use_github_release()` tags and publishes the GitHub
+   release, which rebuilds the pkgdown site.
+5. `usethis::use_dev_version(push = TRUE)` returns `main` to a development version.
+
 ## Recognition model
 
 As mentioned previously, all contributions are deeply valued and appreciated. While all contribution data is available as part of the [repository insights][insights], to recognize a _significant_ contribution and hence add the contributor to the package authors list, the following rules are enforced:
@@ -469,5 +486,5 @@ If you have further questions regarding the contribution guidelines, please cont
 
 <!-- urls -->
 [docs]: https://pharmaverse.github.io/cardx/index.html
-[license]: https://pharmaverse.github.io/cardx/main/LICENSE-text.html
+[license]: https://pharmaverse.github.io/cardx/LICENSE-text.html
 [insights]: https://github.com/pharmaverse/cardx/pulse
