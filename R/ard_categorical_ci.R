@@ -72,7 +72,7 @@ ard_categorical_ci.data.frame <- function(data,
   # process inputs -------------------------------------------------------------
   check_not_missing(variables)
   cards::process_selectors(data, variables = {{ variables }}, by = {{ by }})
-  denominator <- arg_match(denominator, call = get_cli_abort_call())
+  denominator <- arg_match(denominator, error_call = get_cli_abort_call())
   method <- arg_match(method)
   if (method %in% c("strat_wilson", "strat_wilsoncc")) {
     cards::process_selectors(data, strata = {{ strata }})

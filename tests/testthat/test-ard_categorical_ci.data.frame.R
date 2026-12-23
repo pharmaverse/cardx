@@ -495,3 +495,25 @@ test_that("ard_categorical_ci(method = 'strat_wilson') NA handling", {
     )
   )
 })
+
+test_that("ard_categorical_ci.data.frame() respects cli_abort_call for denominator", {
+  wrapper <- function() {
+    set_cli_abort_call()
+    ard_categorical_ci(mtcars, variables = vs, denominator = "nope")
+  }
+
+  cnd <- rlang::catch_cnd(wrapper(), classes = "error")
+  expect_s3_class(cnd, "rlang_error")
+  expect_equal(cnd[["call"]], quote(wrapper()))
+  expect_match(conditionMessage(cnd), "denominator")
+
+  direct_cnd <- rlang::catch_cnd(
+    ard_categorical_ci(mtcars, variables = vs, denominator = "nope"),
+    classes = "error"
+  )
+  expect_s3_class(direct_cnd, "rlang_error")
+  expect_equal(
+    direct_cnd[["call"]],
+    quote(ard_categorical_ci(mtcars, variables = vs, denominator = "nope"))
+  )
+})
