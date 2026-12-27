@@ -87,7 +87,7 @@ ard_survival_survfit_diff <- function(x, times, conf.level = 0.95) {
       conf.low = .data$estimate - .data$std.error * stats::qnorm(1 - (1 - .env$conf.level) / 2),
       conf.high = .data$estimate + .data$std.error * stats::qnorm(1 - (1 - .env$conf.level) / 2),
       # p-value for test where H0: no difference
-      p.value = 2 * (1 - stats::pnorm(abs(.data$statistic))),
+      p.value = 2 * stats::pnorm(abs(.data$statistic), lower.tail = FALSE),
       across(c("reference_level", "estimate", "std.error", "statistic", "conf.low", "conf.high", "p.value", "method"), as.list)
     ) |>
     # reshape into the cards structure

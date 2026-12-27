@@ -1,5 +1,7 @@
 # cardx 0.3.5.9000
 
+* Preserved small nonzero p-values in `ard_survival_survfit_diff()` by using the upper normal tail directly.
+
 # cardx 0.3.5
 
 * Corrected the `ard_incidence_rate()` documentation: the `exact` confidence interval lower bound now shows the degrees of freedom the code uses, and the description no longer states that the rate is always in person-years. (#367)
